@@ -30,6 +30,7 @@ const items = [
   ['remuneration', 'Rémunération', DollarSign, 'all'],
 
   ['leads', 'Leads', PhoneCall, 'all'],
+  ['leads-a-venir', 'Leads à venir', CalendarDays, 'blois'],
   ['controle-leads', 'Contrôle leads', ClipboardList, 'responsable'],
   ['commissions-jv', 'Commissions JV', DollarSign, 'responsable'],
   ['rapport-semaine', 'Rapport semaine', ClipboardList, 'all'],
@@ -45,6 +46,7 @@ export default function Sidebar({
   active,
   setActive,
   isResponsable = true,
+  canSeeBloisUpcoming = false,
   documentsNotificationCount = 0,
   messagesNotificationCount = 0,
   onSignOut,
@@ -52,12 +54,14 @@ export default function Sidebar({
   active: string;
   setActive: (v: string) => void;
   isResponsable?: boolean;
+  canSeeBloisUpcoming?: boolean;
   documentsNotificationCount?: number;
   messagesNotificationCount?: number;
   onSignOut?: () => void;
 }) {
   const visibleItems = items.filter(([, , , access]) => {
     if (access === 'all') return true;
+    if (access === 'blois') return canSeeBloisUpcoming;
     return isResponsable;
   });
 
