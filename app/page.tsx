@@ -5,6 +5,7 @@ import { Home as DashboardIcon } from 'lucide-react';
 import Sidebar from '@/components/Sidebar';
 import Dashboard from '@/components/Dashboard';
 import ControleLeads from '@/components/ControleLeads';
+import LeadsAVenir from '@/components/LeadsAVenir';
 import CommissionsJV from '@/components/CommissionsJV';
 import Planning from '@/components/Planning';
 import Parametres from '@/components/Parametres';
@@ -41,6 +42,7 @@ const titles: Record<string, string> = {
   'objectifs-mensuels': 'Objectifs mensuels',
   remuneration: 'Rémunération',
   leads: 'Leads',
+  'leads-a-venir': 'Leads à venir',
   'controle-leads': 'Contrôle leads',
   'commissions-jv': 'Commissions JV',
   'rapport-semaine': 'Rapport semaine',
@@ -69,6 +71,8 @@ export default function Home() {
     currentAgent?.account_type === 'responsable' ||
     currentAgent?.role === 'patron' ||
     currentAgent?.role === 'responsable';
+
+  const canSeeBloisUpcoming = currentAgent?.agency_id === 1 || currentAgent?.role === 'patron' || (isResponsable && currentAgent?.agency_id === null);
 
   function firstName(fullName: string | null | undefined) {
     if (!fullName) return '';
@@ -521,6 +525,7 @@ export default function Home() {
         active={active}
         setActive={setActive}
         isResponsable={isResponsable}
+        canSeeBloisUpcoming={canSeeBloisUpcoming}
         documentsNotificationCount={documentsNotificationCount}
         messagesNotificationCount={messagesNotificationCount}
         onSignOut={signOut}
@@ -588,6 +593,7 @@ export default function Home() {
             isResponsable={isResponsable}
           />
         )}
+        {canSeeBloisUpcoming && active === 'leads-a-venir' && <LeadsAVenir />}
         {isResponsable && active === 'controle-leads' && (
           <ControleLeads />
         )}
